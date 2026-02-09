@@ -1,0 +1,16 @@
+package com.compliance.platform.tenant.repository;
+
+import com.compliance.platform.tenant.domain.Tenant;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import java.util.Optional;
+import java.util.UUID;
+
+@Repository
+public interface TenantRepository extends JpaRepository<Tenant, UUID> {
+
+    Optional<Tenant> findBySubdomain(String subdomain);
+
+    boolean existsBySubdomain(String subdomain);
+}
